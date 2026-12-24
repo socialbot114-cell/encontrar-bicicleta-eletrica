@@ -32,6 +32,7 @@
     <li><strong>Device location</strong> — With your explicit permission, we access device location to centre the map and search for nearby services. This data is not stored on our servers.</li>
     <li><strong>Map coordinates</strong> — When you pan/zoom the map, we send centre coordinates to third-party services for weather, air quality, EV stations and POIs.</li>
     <li><strong>Favourites</strong> — Stored exclusively on your device (localStorage). Never transmitted.</li>
+    <li><strong>Recorded routes</strong> — When you record an activity, its GPS points (position, time, accuracy and, when available, altitude) are stored exclusively on your device so you can review, rename, export or delete them. Never transmitted to us or to third parties.</li>
 </ul>
 
 <h2>3. Third-Party Services</h2>
@@ -50,6 +51,8 @@
 <ul>
     <li><strong>INTERNET</strong> — to load map graphics and exchange network data.</li>
     <li><strong>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION</strong> — centre the map on your position and provide area-specific services.</li>
+    <li><strong>Background location (iOS "Always") / foreground service (Android)</strong> — keeps recording a route you started, with the screen off. While it runs, Android shows a notification and iOS shows its location indicator. Nothing is sent to us.</li>
+    <li><strong>POST_NOTIFICATIONS (Android 13+)</strong> — shows the notification of an active recording.</li>
 </ul>
 <p>You can deny location permissions — the app will still work, defaulting to a global overview and manual city searches.</p>
 

@@ -4,4 +4,8 @@
     <string name="title_activity_main">CityBikes Premium</string>
     <string name="package_name">com.citybikes</string>
     <string name="custom_url_scheme">com.citybikes</string>
+    <!-- Background location plugin: channel of the recording notification, its icon and accent colour. -->
+    <string name="capacitor_background_geolocation_notification_channel_name">Activity recording</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_tracking</string>
+    <string name="capacitor_background_geolocation_notification_color">#059669</string>
 </resources>

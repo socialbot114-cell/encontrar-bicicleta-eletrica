@@ -58,6 +58,23 @@ bicicleta,bike,compartilhada,citybikes,mapa,estacao,eletrica,mobilidade
 
 O app declara `NSPrivacyTracking = false` e `NSPrivacyCollectedDataTypes = []` (não coleta dados), mas usa `NSPrivacyAccessedAPICategoryUserDefaults` razão `CA92.1`. Confirme que nenhum SDK adicional coleta dados. Se usar Geolocation, declare `NSLocationWhenInUseUsageDescription` (já declarado: "usa sua localização para mostrar redes e estações próximas").
 
+### Localização em segundo plano (somente em versões com gravação de atividades)
+
+A gravação de trajetos pode usar localização com a tela desligada. Isso exige
+`UIBackgroundModes: location` e `NSLocationAlwaysAndWhenInUseUsageDescription`,
+ambos já no `Info.plist`. A revisão da App Store costuma pedir justificativa
+para `Always`. Texto sugerido para as notas de revisão (em inglês):
+
+> Activity recording lets the user record a bike route they start in the app.
+> If the user locks the screen during a recording, background location keeps
+> the route going. Before the first recording the app explains this and asks
+> for permission; a status indicator shows while recording is active. The
+> routes stay on the device and are not sent anywhere. To test, tap "Start
+> activity", allow location, record for a short walk, lock the screen, then
+> unlock and tap "Finish".
+
+Antes de enviar, confirme que o teste acima funciona em iPhone real.
+
 ## Conformidade de exportação
 
 Declare que o app não usa criptografia além da padrão do sistema (`ITSAppUsesNonExemptEncryption = false`).

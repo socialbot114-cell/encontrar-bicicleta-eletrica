@@ -36,5 +36,7 @@ npx cap sync android
 - `src/context/CityBikesContext.tsx`: redes, localização, favoritos e camadas.
 - `src/components/Map/MapComponent.tsx`: Leaflet, estações, controles e rotas.
 - `src/components/AppHome.tsx`: descoberta e lista de favoritos.
+- `src/context/ActivityContext.tsx` e `src/components/Activity/`: gravação de
+  trajetos e atividades (tempo, distância, histórico). Ver `ONBOARDING.md`.
 - `src/api/`: integrações CityBikes, dados urbanos e rotas cicláveis.
 - `ONBOARDING.md`: arquitetura, fluxos mobile e releases.

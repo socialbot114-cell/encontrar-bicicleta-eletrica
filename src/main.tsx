@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css'
 import './i18n';
 import App from './App.tsx'
 import { ThemeProvider } from './context/ThemeContext.tsx';
+import { ActivityProvider } from './context/ActivityContext.tsx';
 
 
 const queryClient = new QueryClient({
@@ -21,7 +22,10 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <App />
+        {/* Above the router on purpose: a recording keeps running while the user browses the map. */}
+        <ActivityProvider>
+          <App />
+        </ActivityProvider>
       </ThemeProvider>
     </QueryClientProvider>
   </StrictMode>,

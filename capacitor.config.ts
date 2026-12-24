@@ -7,6 +7,11 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: 'https',
   },
+  android: {
+    // The background location plugin needs the legacy bridge: with the default one, location
+    // updates stop reaching the WebView after a few minutes in the background.
+    useLegacyBridge: true,
+  },
   plugins: {
     SplashScreen: {
       launchShowDuration: 2000,

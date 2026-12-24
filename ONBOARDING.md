@@ -136,6 +136,53 @@ O mapa e as telas mais pesadas sao carregados com `lazy`/`Suspense` em
 - Prévia de rota ciclável exibida no mapa e calculada pelo serviço público de rotas do OpenStreetMap.
 - Dados e toggles das camadas smart city.
 
+### Gravação de atividades
+
+Trajetos gravados pelo usuário (tempo, distância, velocidades e rota) ficam em
+`src/context/ActivityContext.tsx`, montado acima do roteador em `src/main.tsx`
+para que a gravação continue ao navegar pelo mapa ou pelos favoritos.
+
+- Regras de GPS e cálculos ficam puros em `src/lib/activityMetrics.ts`
+  (precisão, filtro de ruído parado, pausas, velocidade máxima em janelas de 5 s).
+- A máquina de estados (idle, gravando, pausada) fica em
+  `src/lib/activityRecorder.ts`.
+- A miniatura do trajeto da lista (`src/lib/routePreview.ts`) é calculada ao
+  finalizar e guardada no resumo como `preview`. Atividades antigas, sem esse
+  campo, mostram um ícone no lugar.
+- Persistência local em IndexedDB (`src/lib/activityStore.ts`): resumos na loja
+  `activities`, pontos na `tracks`, rascunho em andamento na `drafts`. Nada é
+  enviado a servidores.
+- O rascunho é gravado a cada ~10 s e ao ir para segundo plano. Se o app for
+  encerrado no meio de uma gravação, a próxima abertura oferece retomar,
+  finalizar ou descartar.
+- Telas em `src/components/Activity/`, roteadas por hash dentro de `/app`:
+  `#activities` (lista e gravação) e `#activity/<id>` (detalhe). O mapa é
+  desmontado nessas telas.
+- Gravação com a tela desligada (só nativo). `src/lib/geolocation.ts` usa o
+  plugin `@capacitor-community/background-geolocation` 1.3.x, que mantém o GPS
+  ativo em segundo plano: serviço de primeiro plano com notificação no Android,
+  `UIBackgroundModes: location` no iOS. Na web continua valendo o
+  `navigator.geolocation` em primeiro plano.
+  - Antes da primeira gravação nativa aparece um aviso explicando o uso da
+    localização em segundo plano (`act_bg_disclosure_*`, guardado em
+    `localStorage`). Depois vem a permissão do sistema.
+  - Android: `ACCESS_BACKGROUND_LOCATION` não é usada. O serviço é iniciado pelo
+    usuário com o app visível. A permissão `POST_NOTIFICATIONS` é pedida à parte,
+    pelo `@capacitor/local-notifications`, para a notificação aparecer no Android 13+.
+    Ícone e canal estão em `android/app/src/main/res/` (`ic_tracking`).
+  - `capacitor.config.ts` ativa `android.useLegacyBridge`. O plugin pede isso para
+    que as atualizações não parem após minutos em segundo plano. Isso vale para o
+    app inteiro.
+  - Localização "aproximada" (Android 12+) não grava: o usuário é orientado a
+    ativar a precisa. `LocationNotice` leva aos ajustes do sistema.
+  - Limite conhecido: no iOS, se o JavaScript do WebView for suspenso, pontos
+    recebidos nesse período podem se perder. O `BREAK_GAP_MS` divide o trajeto
+    nesse ponto, então o mapa mostra a falha em vez de uma linha reta inventada.
+  - Não verificado em aparelho neste ciclo: o comportamento real com a tela
+    desligada, a notificação, o `useLegacyBridge` e o iOS suspendendo o JS.
+  - Ao atualizar o plugin: a versão 2.x exige Capacitor 9. Não atualizar sem
+    migrar o Capacitor inteiro.
+
 `src/context/ThemeContext.tsx` controla tema claro/escuro, persiste a escolha
 na chave `theme` e atualiza a status bar quando executado nativamente.
 
@@ -383,6 +430,10 @@ Itens que podem ser tratados por novos devs:
 - Expandir testes automatizados para busca, favoritos, seleção de rede,
   localização e estados de erro.
 - Avaliar orientação passo a passo; o recurso atual é somente uma prévia da rota.
+- Validar a gravação com a tela desligada em Android e iOS reais (ver
+  "Gravação de atividades"): notificação, bateria, iOS suspendendo o JS e a
+  declaração de serviço de primeiro plano no Play Console.
+- Exportar GPX no Android e iOS (hoje só na web; exige `@capacitor/filesystem`).
 - Explorar dados de segurança ciclável e transporte público com fontes e
   cobertura confiáveis.
 - Adicionar validacao de AAB automatizada no pipeline.

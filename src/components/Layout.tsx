@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileBottomNav } from './MobileBottomNav';
 import { useTranslation } from 'react-i18next';
-import { Star } from 'lucide-react';
+import { Route, Star } from 'lucide-react';
 import { useCityBikes } from '../context/CityBikesContext';
+import { useActivities } from '../context/ActivityContext';
+import { ACTIVITIES_HASH, isActivityHash } from '../lib/activityRoute';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -14,7 +16,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     const { t } = useTranslation();
     const location = useLocation();
     const { clearSelection } = useCityBikes();
+    const { state: recorder } = useActivities();
     const isFavorites = location.pathname === '/app' && location.hash === '#favorites';
+    const isActivities = location.pathname === '/app' && isActivityHash(location.hash);
 
     return (
         <div className="app-shell flex bg-slate-50 dark:bg-[#0B0F19] transition-colors duration-500 text-slate-900 dark:text-slate-100 overflow-hidden">
@@ -28,6 +32,24 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </Link>
 
                 <nav className="flex-1 flex flex-col gap-6">
+                    <Link
+                        to={`/app${ACTIVITIES_HASH}`}
+                        onClick={clearSelection}
+                        aria-label={t('nav_activity')}
+                        aria-current={isActivities ? 'page' : undefined}
+                        title={t('nav_activity')}
+                        className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${isActivities ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'text-slate-500 hover:bg-slate-100 hover:text-emerald-600 dark:hover:bg-slate-700/50 dark:hover:text-white'}`}
+                    >
+                        <span className="relative">
+                            <Route aria-hidden="true" className="h-5 w-5" />
+                            {recorder.status !== 'idle' && (
+                                <span
+                                    aria-hidden="true"
+                                    className={`absolute -right-1.5 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white dark:border-slate-900 ${recorder.status === 'paused' ? 'bg-amber-400' : 'animate-pulse bg-rose-500'}`}
+                                />
+                            )}
+                        </span>
+                    </Link>
                     <Link
                         to="/app#favorites"
                         onClick={clearSelection}
