@@ -8,7 +8,7 @@
 - Bundle ID: `br.com.citybikes`
 - SKU: `br.comcitybikes`
 - Target marketing version: `1.1.0`, read from `package.json` by the TestFlight workflow (`1.0` is already approved).
-- Em revisão na App Store: versão `1.1.0`, build `13`. Enviada pela API do App Store Connect, não manualmente.
+- Publicada na App Store: versão `1.1.0`, build `13` (liberada em 2026-12-26). Enviada e acompanhada pela API do App Store Connect, não manualmente.
 - Upload anterior: versão `1.0.1`, build `12` (workflow run `37005333313`, branch `feat/map-navigation-actions`, commit `2d7499f`; `UPLOAD SUCCEEDED`). Processamento confirmado pela API.
 - Previous TestFlight upload: version `1.0`, build `10` (workflow run `36214421425`; `UPLOAD SUCCEEDED`, Delivery UUID `afd9b41c-26c5-442b-995d-82458b7677dc`). App Store Connect reported version `1.0` as approved on October 2, 2026.
 - Rejected review: version `1.0` (build `8`), Guideline 4.2, September 23, 2026.
@@ -62,6 +62,6 @@ O tester precisa estar na lista do teste interno, abrir o link de opt-in, aceita
 ## Pendências da versão iOS 1.1.0 e Android
 
 - Gravação com a tela bloqueada não foi testada em iPhone real nem em aparelho Android.
-- O texto de "Novidades" enviado com a 1.1.0 (build 13) ainda diz "exportar em GPX", mas a exportação só existe na versão web. A edição foi recusada pela Apple com a versão em revisão (`STATE_ERROR`). Para corrigir, é preciso retirar a submissão da revisão, editar o texto e reenviar. O texto correto está em `store-kit/APP_STORE.md`, seção "Novidades desta versão".
+- O texto de "Novidades" da 1.1.0 publicada ainda diz "exportar em GPX", mas a exportação só existe na versão web. A API recusou a edição (`STATE_ERROR`, versão já publicada). Corrigir pela interface do App Store Connect, se ela permitir, ou na próxima versão. O texto correto está em `store-kit/APP_STORE.md`, seção "Novidades desta versão".
 - Build Android: `keystore.properties` não está no repositório. Sem ele, o build de release deve falhar. O build de debug é verificado pelo workflow `Android debug build`, que roda manualmente ou em push que altera código Android. Último resultado: sucesso no commit `1f5700b`.
 - Play Console: a declaração de serviço em primeiro plano (localização) ainda precisa ser preenchida manualmente.

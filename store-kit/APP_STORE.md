@@ -132,7 +132,7 @@ python3 -c "import plistlib; plistlib.load(open('ios/App/App/Info.plist','rb'));
 
 ## Build atual
 
-- Marketing version: `1.1.0` (build `13`, em revisão)
+- Marketing version: `1.1.0` (build `13`, publicada em 2026-12-26)
 - Build: `${{ github.run_number }}` (auto)
 - Bundle: `br.com.citybikes`
 - SKU: `br.comcitybikes`
