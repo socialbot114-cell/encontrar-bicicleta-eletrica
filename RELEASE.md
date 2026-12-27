@@ -63,5 +63,5 @@ O tester precisa estar na lista do teste interno, abrir o link de opt-in, aceita
 
 - Gravação com a tela bloqueada não foi testada em iPhone real nem em aparelho Android.
 - O texto de "Novidades" enviado com a 1.1.0 (build 13) ainda diz "exportar em GPX", mas a exportação só existe na versão web. A edição foi recusada pela Apple com a versão em revisão (`STATE_ERROR`). Para corrigir, é preciso retirar a submissão da revisão, editar o texto e reenviar. O texto correto está em `store-kit/APP_STORE.md`, seção "Novidades desta versão".
-- Build Android: `keystore.properties` não está no repositório. Sem ele, o build de release deve falhar. O build de debug é verificado pelo workflow `Android debug build` (acionamento manual).
+- Build Android: `keystore.properties` não está no repositório. Sem ele, o build de release deve falhar. O build de debug é verificado pelo workflow `Android debug build`, que roda manualmente ou em push que altera código Android. Último resultado: sucesso no commit `1f5700b`.
 - Play Console: a declaração de serviço em primeiro plano (localização) ainda precisa ser preenchida manualmente.
