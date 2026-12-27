@@ -26,10 +26,10 @@
     right: 0;
     bottom: 0;
     display: grid;
-     grid-template-columns: repeat(4, 1fr);
+     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
     min-height: 68px;
-    padding: 8px 18px calc(8px + env(safe-area-inset-bottom));
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
      background: rgb(255 255 255 / 0.94);
      border-top: 1px solid rgb(15 118 110 / 0.14);
      backdrop-filter: blur(24px);
@@ -66,6 +66,32 @@
     min-width: 44px;
   }
 
+  /* Five equal columns. Labels shrink on narrow phones so "Privacidade" never touches its neighbour. */
+  @media (max-width: 379px) {
+    .mobile-bottom-nav {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    .mobile-nav-item {
+      font-size: 9px;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  @media (max-width: 339px) {
+    .mobile-bottom-nav {
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+
+    .mobile-nav-item {
+      font-size: 8px;
+      letter-spacing: 0;
+    }
+  }
+
   .app-home-panel {
     position: fixed;
     z-index: 1000;
@@ -79,6 +105,20 @@
     backdrop-filter: blur(24px);
     box-shadow: 0 20px 50px rgb(15 118 110 / 0.12);
     pointer-events: auto;
+  }
+
+  .app-home-panel-favorites {
+    max-height: min(70dvh, 42rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .app-home-favorites-list {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
   }
 
   .analytics-consent {
@@ -118,6 +158,10 @@
       bottom: 1.5rem;
       width: min(44rem, calc(100vw - 8rem));
     }
+
+    .app-home-expand-button {
+      display: none;
+    }
   }
 }
 
@@ -130,6 +174,10 @@
   .leaflet-popup-content-wrapper,
   .leaflet-popup-tip {
     color: rgb(30 41 59);
+  }
+
+  .dark .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(0.88) contrast(0.9) saturate(0.75);
   }
 
   .dark .leaflet-popup-content-wrapper,
@@ -219,6 +267,28 @@
   }
 }
 
+/* Leaflet zoom control follows the app theme */
+.dark .leaflet-bar {
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+.dark .leaflet-bar a {
+  background-color: rgb(15 23 42 / 0.94);
+  border-bottom-color: rgb(255 255 255 / 0.12);
+  color: rgb(226 232 240);
+}
+
+.dark .leaflet-bar a:hover,
+.dark .leaflet-bar a:focus-visible {
+  background-color: rgb(30 41 59);
+  color: white;
+}
+
+.dark .leaflet-bar a.leaflet-disabled {
+  background-color: rgb(15 23 42 / 0.94);
+  color: rgb(100 116 139);
+}
+
 /* Marker Cluster Stylings */
 .marker-cluster-small,
 .marker-cluster-medium,
@@ -270,6 +340,35 @@
     .app-home-panel {
       max-height: none;
       right: 4.5rem;
+    }
+
+    .app-home-panel-collapsed {
+      padding: 0.9rem 1rem;
+    }
+
+    .app-home-panel-collapsed .app-home-content {
+      display: none;
+    }
+
+    .app-home-panel-collapsed .app-home-description,
+    .app-home-panel-collapsed .app-home-location-button {
+      display: none;
+    }
+
+    .app-home-panel-collapsed h1 {
+      max-width: 13rem;
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    .app-home-panel-expanded {
+      max-height: min(58dvh, 34rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .app-home-panel-favorites {
+      max-height: min(68dvh, 40rem);
     }
 
     .app-home-networks {

@@ -337,6 +337,23 @@ contatos, armazenamento amplo, acessibilidade e notificacoes, podem exigir
 declaracao e justificativa adicional. Nunca adicionar uma permissao apenas
 porque ela pode ser util no futuro.
 
+### Gravacao de atividades com a tela desligada
+
+A gravacao de trajetos continua com a tela desligada por meio de um servico de
+primeiro plano do tipo `location`, iniciado pelo proprio usuario com o app
+visivel. O app nao declara `ACCESS_BACKGROUND_LOCATION`. Antes de publicar uma
+versao com esse recurso:
+
+- Declarar no Play Console o servico de primeiro plano do tipo localizacao, com
+  a funcionalidade descrita e demonstrada. A declaracao costuma pedir um video.
+- Confirmar que o aviso "Gravar com a tela desligada" aparece antes do dialogo
+  de permissao na primeira gravacao (chave `act_bg_disclosure_*`).
+- Revisar o Data safety. Os trajetos ficam so no aparelho e nao sao enviados,
+  mas a declaracao deve refletir isso depois de conferida por quem conhece o
+  codigo.
+- Confirmar que `public/privacy.html` e `/privacy` mencionam a gravacao em
+  segundo plano.
+
 ## 13. Publicidade, Pagamentos e Conteudo
 
 Declarar corretamente se o app:

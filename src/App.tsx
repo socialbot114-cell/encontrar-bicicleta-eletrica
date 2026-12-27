@@ -10,6 +10,7 @@ import { AppHome } from './components/AppHome';
 import { useTheme } from './context/ThemeContext';
 import i18n from './i18n';
 import { isScreenshotCaptureMode, type ScreenshotCaptureMode } from './lib/screenshotFixtures';
+import { isActivityHash } from './lib/activityRoute';
 
 type CaptureDeepLink = ScreenshotCaptureMode | 'landing';
 type VideoCaptureStage = 'idle' | 'landing' | 'typing' | 'finding-network' | 'opening-station' | 'planning-route' | 'done';
@@ -41,7 +42,11 @@ const DeepLinkHandler = () => {
             navigate('/');
             return;
         }
-        navigate(captureMode === 'landing' ? '/' : `/app?capture=${captureMode}`);
+        navigate(captureMode === 'landing'
+            ? '/'
+            : captureMode === 'brasilia-favorites'
+                ? `/app?capture=${captureMode}#favorites`
+                : `/app?capture=${captureMode}`);
     };
 
     const handleUrl = (rawUrl: string) => {
@@ -246,6 +251,7 @@ const VideoCaptureSequence = () => {
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
 const MapComponent = lazy(() => import('./components/Map/MapComponent').then(m => ({ default: m.default })));
 const NetworkSearch = lazy(() => import('./components/NetworkSearch').then(m => ({ default: m.NetworkSearch })));
+const ActivityScreen = lazy(() => import('./components/Activity/ActivityScreen').then(m => ({ default: m.ActivityScreen })));
 const AppLoading = () => (
     <div className="flex items-center justify-center h-full w-full bg-slate-50 dark:bg-[#0B0F19]">
         <div className="h-10 w-10 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" aria-label="Loading app" />
@@ -277,9 +283,16 @@ const AppLayout = () => {
     <CityBikesProvider key={validCaptureMode ?? 'live'} captureMode={validCaptureMode}>
         <Layout>
             <Suspense fallback={<AppLoading />}>
-                <NetworkSearch captureQuery={validCaptureMode === 'brasilia-explore' ? 'Brasília' : ''} />
-                <AppHome />
-                <MapComponent />
+                {/* The activity screens replace the map view; the map is unmounted, not hidden, to keep it simple. */}
+                {isActivityHash(location.hash) ? (
+                    <ActivityScreen />
+                ) : (
+                    <>
+                        <NetworkSearch captureQuery={validCaptureMode === 'brasilia-explore' ? 'Brasília' : ''} />
+                        <AppHome />
+                        <MapComponent />
+                    </>
+                )}
             </Suspense>
         </Layout>
     </CityBikesProvider>
