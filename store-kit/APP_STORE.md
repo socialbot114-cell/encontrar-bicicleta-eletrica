@@ -45,9 +45,9 @@ bicicleta,bike,compartilhada,citybikes,mapa,estacao,eletrica,mobilidade
 
 ## Novidades desta versão
 
-- O app abre diretamente no mapa de redes e estações.
-- Rotas cicláveis são pré-visualizadas no próprio mapa.
-- Compartilhamento de estações pela folha nativa do dispositivo.
+- Gravação de trajetos na aba Gravar, com tempo, distância, ritmo e rota no mapa.
+- Histórico de trajetos com detalhes, renomear, compartilhar e excluir.
+- Os trajetos ficam somente no aparelho.
 
 ## URLs
 
@@ -73,7 +73,7 @@ para `Always`. Texto sugerido para as notas de revisão (em inglês):
 > activity", allow location, record for a short walk, lock the screen, then
 > unlock and tap "Finish".
 
-Antes de enviar, confirme que o teste acima funciona em iPhone real.
+Pendente: testar a gravação com a tela bloqueada em iPhone real. A 1.1.0 (build 13) já foi enviada para revisão sem esse teste.
 
 ## Conformidade de exportação
 
@@ -97,7 +97,7 @@ Para testar:
 4. Em uma estação, confira a disponibilidade atual, toque em "Plan route" para ver a rota no mapa ou use o botão de compartilhar.
 5. Alterne o tema claro/escuro pela navegação inferior.
 
-Não é necessário criar conta. A localização é opcional; conexão com a internet é necessária para carregar mapas, disponibilidade e rotas. Não há compras, anúncios ou rastreamento.
+Não é necessário criar conta. A localização é opcional; conexão com a internet é necessária para carregar mapas, disponibilidade e rotas. Não há compras, anúncios nem rastreamento entre apps; os trajetos ficam no aparelho.
 
 Obrigado.
 
@@ -128,11 +128,11 @@ python3 -c "import plistlib; plistlib.load(open('ios/App/App/Info.plist','rb'));
 ## Estado da revisão anterior
 
 - **iOS 1.0 (8), Guideline 4.2** — rejeitado em 23/09/2026 no iPad Air 11-inch (M3), por experiência percebida como web app sem funcionalidades iOS suficientes. A atualização abre diretamente no mapa, mantém a prévia de rota ciclável dentro do app e adiciona compartilhamento nativo.
-- O upload TestFlight `1.0 (10)` teve envio concluído no workflow `36214421425`; o processamento no App Store Connect ainda precisa de confirmação. A submissão para revisão da Apple continua manual.
+- O upload TestFlight `1.0 (10)` teve envio concluído no workflow `36214421425`; o processamento no App Store Connect ainda precisa de confirmação. A submissão para revisão é feita pela API do App Store Connect (ver RELEASE.md).
 
 ## Build atual
 
-- Marketing version: `1.0`
+- Marketing version: `1.1.0` (build `13`, em revisão)
 - Build: `${{ github.run_number }}` (auto)
 - Bundle: `br.com.citybikes`
 - SKU: `br.comcitybikes`

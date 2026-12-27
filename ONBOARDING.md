@@ -16,8 +16,9 @@ Ele é distribuído como aplicativo híbrido por meio do Capacitor. O repositór
 mantém projetos Android e iOS; ambos exibem a interface React dentro de uma
 WebView e usam plugins nativos quando necessário.
 
-- Recursos nativos usados hoje: geolocalização, splash screen, status bar e
-  compartilhamento do sistema.
+- Recursos nativos usados hoje: geolocalização (inclusive em segundo plano na
+  gravação), notificações locais, splash screen, status bar e compartilhamento
+  do sistema.
 - O código de produto é compartilhado entre web, Android e iOS; os fluxos de
   build e metadados nativos permanecem específicos por plataforma.
 
@@ -93,9 +94,9 @@ Lint disponivel:
 npm run lint
 ```
 
-Vitest cobre atualmente funções de navegação, formatação de disponibilidade e
-configuração das capturas. Ainda não há uma suite de testes de componentes ou de
-fluxo nativo. Execute build e verificação manual das telas principais antes de
+Vitest cobre funções de navegação, favoritos, disponibilidade, capturas e a
+gravação (métricas, estados, GPX e prévia de rota). Ainda não há uma suite de
+testes de componentes ou de fluxo nativo. Execute build e verificação manual das telas principais antes de
 publicar.
 
 ## 4. Arquitetura do Frontend
